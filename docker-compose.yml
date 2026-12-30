@@ -1,0 +1,25 @@
+services:
+  extractarr:
+    image: extractarr:preview
+    build: .
+    user: "568:568"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:30171:8080"
+    environment:
+      TZ: Asia/Tokyo
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      ALLOW_HTTP: ${ALLOW_HTTP:-false}
+      ROOTS: /games
+    volumes:
+      - ./config:/config
+      - ./sandbox:/games
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

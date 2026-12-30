@@ -32,3 +32,10 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+node_modules/
+dist/
+test-results/
+config/
+sandbox/
+__pycache__/
