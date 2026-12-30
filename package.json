@@ -1,0 +1,37 @@
+{
+  "name": "extractarr",
+  "version": "0.1.0",
+  "description": "A modern, self-hosted archive extraction manager with a native WebUI, password management, multipart archive support, persistent background jobs, and intelligent storage management. Built for NAS and Docker environments.",
+  "scripts": {
+    "test": "playwright test",
+    "build": "tsc --noEmit && vite build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MohamedZER0/Extractarr.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/MohamedZER0/Extractarr/issues"
+  },
+  "homepage": "https://github.com/MohamedZER0/Extractarr#readme",
+  "dependencies": {
+    "@radix-ui/react-dialog": "1.1.15",
+    "lucide-react": "0.577.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@tailwindcss/vite": "4.2.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.8.1",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.2"
+  }
+}

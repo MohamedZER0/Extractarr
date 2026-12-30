@@ -1,0 +1,9 @@
+*
+!*.go
+!go.*
+!package*.json
+!web
+!index.html
+!vite.config.ts
+!tsconfig.json
+!notices

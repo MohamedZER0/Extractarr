@@ -1,0 +1,47 @@
+name: Validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - run: |
+          curl -fsSL https://github.com/ip7z/7zip/releases/download/26.07/7z2607-linux-x64.tar.xz -o z.tar.xz
+          echo '727abe35ce156da6eb45c369467e2d10ca22939b647fe5c011745d9556a55615  z.tar.xz' | sha256sum -c -
+          tar xf z.tar.xz 7zz
+          echo "$PWD" >> "$GITHUB_PATH"
+      - run: test -z "$(gofmt -l *.go)"
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+      - run: npm ci
+      - run: npx prettier --check web tests/*.ts *.ts
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          echo "ADMIN_PASSWORD=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "ALLOW_HTTP=true" >> "$GITHUB_ENV"
+          mkdir config sandbox
+          chmod 777 config sandbox
+          python3 tests/fixtures.py
+      - run: docker compose up --build -d --wait
+      - run: docker tag extractarr:preview ghcr.io/mohamedzer0/extractarr:sha-${{ github.sha }}
+      - run: python3 tests/recovery.py
+      - run: python3 tests/safety.py
+      - run: npm test
+      - run: docker compose restart && docker compose up -d --wait
+      - if: always()
+        run: docker compose down
+      - run: npm audit --omit=dev
